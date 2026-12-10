@@ -1,6 +1,6 @@
 # Release and publication
 
-The first published version is `0.1.0` with matching GitHub tag `0.1.0`. Its one-time owner-authenticated npm bootstrap is complete. CI runs Node 24 validation on macOS and Linux. The macOS job and nightly run the native Apple-platform tests. The Linux job matches the publishing environment and skips tests that require native Apple frameworks.
+The first published version is `0.1.0` with matching GitHub tag `0.1.0`. Its one-time owner-authenticated npm bootstrap is complete. CI and nightly tests run Node 24 validation, including native Apple-platform tests, on self-hosted macOS. The release preflight also runs on macOS. npm trusted publishing runs on GitHub-hosted Ubuntu.
 
 For subsequent versions, merge the reviewed version change to `main`, create its matching tag, and publish the GitHub release. The `release: published` event automatically starts `Publish to npm`; no manual workflow dispatch or environment approval is required. Publishing a GitHub release is the authorization to publish that version to npm. The tag must exactly match `package.json` (for example, `0.1.1`, without a `v` prefix).
 
