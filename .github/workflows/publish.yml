@@ -22,7 +22,7 @@ jobs:
   preflight:
     name: Resolve Release
     if: github.event_name == 'release' || github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, macOS]
     outputs:
       sha: ${{ steps.release.outputs.sha }}
     steps:
