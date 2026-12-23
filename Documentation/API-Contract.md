@@ -2,7 +2,7 @@
 
 Audit baseline updated 2026-11-19 to official OpenAPI **4.6.1**. [Provenance](../contracts/provenance.json) pins the archive, full JSON and focused excerpt independently. [Endpoint inventory](API-Endpoints.md) maps every selected method/path to its request schema and response codes. The [schema](../contracts/apple-openapi.json) is Apple's payload contract, not this package's tool surface. Apple retains ownership of these specification excerpts; the repository MIT license applies to original implementation code.
 
-Reproduce by downloading the source URL in provenance, extracting `openapi.oas (2).json`, and running `node scripts/extract-contract.mjs /path/to/extracted.json`. A changed hash requires a deliberate contract audit. No live credentials or account data were used in this audit.
+Reproduce by downloading the source URL in provenance, extracting `openapi.oas.json`, and running `swift Scripts/ExtractContract.swift /path/to/extracted.json`. A changed hash requires a deliberate contract audit. No live credentials or account data were used in this audit.
 
 ## Decisions and conditions
 
@@ -41,7 +41,7 @@ Apple's asset guide defines offsets and lengths in bytes and permits retrying fa
 
 ## Evidence levels
 
-All inventory entries are schemaVerified. Resource behavior linked in Sources is documented. Phase 00 tests check reproducibility, references and representative payload shape; these are not adapter integration tests. Every adapter must add valid/invalid contract fixtures and behavior tests before fixtureTested is promoted. The initial schema inventory records liveVerified=false; it describes schema-audit evidence, not subsequent adapter acceptance. Current scenario-level live evidence is listed in resources/capabilities.json and Documentation/Release.md, including macOS screenshot checksum, order and no-op reconciliation. This does not promote all operations in a domain to live verification. Conditional writes cannot be exposed before the corresponding phase resolves and tests its conditions.
+All inventory entries are schemaVerified. Resource behavior linked in Sources is documented. Phase 00 tests check reproducibility, references and representative payload shape; these are not adapter integration tests. Every adapter must add valid/invalid contract fixtures and behavior tests before fixtureTested is promoted. The initial schema inventory records liveVerified=false; it describes schema-audit evidence, not subsequent adapter acceptance. Current scenario-level live evidence is listed in Sources/AppStoreConnectMCP/Resources/capabilities.json and Documentation/Release.md, including macOS screenshot checksum, order and no-op reconciliation. This does not promote all operations in a domain to live verification. Conditional writes cannot be exposed before the corresponding phase resolves and tests its conditions.
 
 ## Availability semantic boundary
 

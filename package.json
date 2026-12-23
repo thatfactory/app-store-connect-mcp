@@ -1,6 +1,6 @@
 {
   "name": "@thatfactory/app-store-connect-mcp",
-  "version": "0.2.2",
+  "version": "0.3.0",
   "description": "Local stdio MCP server for reviewed App Store Connect repository synchronization.",
   "license": "MIT",
   "type": "module",
@@ -9,8 +9,7 @@
     "app-store-connect-mcp": "dist/index.js"
   },
   "files": [
-    "dist",
-    "resources"
+    "dist/index.js"
   ],
   "engines": {
     "node": ">=24.0.0"
@@ -19,23 +18,17 @@
     "type": "git",
     "url": "git+https://github.com/thatfactory/app-store-connect-mcp.git"
   },
+  "private": true,
   "scripts": {
-    "clean": "node scripts/clean.mjs",
-    "build": "tsc -p tsconfig.json",
-    "typecheck": "tsc -p tsconfig.json --noEmit",
-    "test": "node --import tsx --test tests/**/*.test.ts tests/contracts/*.test.mjs",
-    "prepack": "npm run clean && npm run build",
-    "smoke": "node scripts/pack-smoke.mjs",
-    "check": "npm run schemas:check && npm run typecheck && npm test && npm run build && npm run smoke",
-    "schemas:check": "node --import tsx scripts/generate-schemas.ts --check"
+    "build": "swift Scripts/Distribution.swift local",
+    "test": "swift test --disable-automatic-resolution",
+    "schemas:check": "swift test --disable-automatic-resolution --filter CatalogTests",
+    "smoke": "swift Scripts/Distribution.swift check",
+    "check": "npm test && npm run smoke",
+    "release:offline": "swift Scripts/Distribution.swift rehearse"
   },
-  "dependencies": {
-    "@modelcontextprotocol/sdk": "1.30.0",
-    "zod": "4.5.4"
-  },
-  "devDependencies": {
-    "@types/node": "^24.0.0",
-    "tsx": "4.23.13",
-    "typescript": "7.0.2"
+  "optionalDependencies": {
+    "@thatfactory/app-store-connect-mcp-darwin-arm64": "0.3.0",
+    "@thatfactory/app-store-connect-mcp-darwin-x64": "0.3.0"
   }
 }

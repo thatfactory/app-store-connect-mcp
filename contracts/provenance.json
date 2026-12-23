@@ -5,6 +5,6 @@
   "archiveSha256": "528ebf253c4fea45d619f8576bca14a418a1a878080e4bcdef833e932a7abcef",
   "schemaSha256": "ba2ab338aa3ecb68948aefa5514d56d22df933422b9d8b5b25f17569e0d3e259",
   "excerptSha256": "54050119ab9c106c5b9cfa92785f217b567be3d935726b94e126dfa193ec0023",
-  "extraction": "scripts/extract-contract.mjs",
+  "extraction": "Scripts/ExtractContract.swift",
   "liveVerified": false
 }
