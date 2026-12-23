@@ -27,3 +27,13 @@ Plan and journal artifacts live in the `.appstore-connect-mcp` sibling of the se
 `get_operation_status` can poll uncertain, already approved attempts in the original bound context. It never executes remaining operations. If the process ended, inspect the durable journal locally and create a fresh plan from live state. Even within the same process, apply cannot replay a consumed plan. After reconciling uncertainty, a new plan contains only remaining differences. Never treat an old journal or a missing response as proof that a POST did not run.
 
 Domain adapters must capture all relevant preconditions, declare the exact keys their writes can affect, redact sensitive review values, provide safe remote IDs, and verify actual readback values. Mock tests establish the engine behavior; live domain acceptance is recorded separately as those adapters are added.
+
+## Upgrading and rolling back
+
+1. Stop new writes. In the original process, inspect each plan with `get_operation_status` and use `poll: true` only for read-only reconciliation. Check upload receipts separately. Preserve the private state directory and keep it outside version control.
+2. Stop the old process before starting the new one. Startup defaults to read-only. Neither version can execute another process's plans, even when the displayed plan ID and digest match. A previous `planned` record with no dispatch is an audit record. Recreate any desired operations from current inputs and fresh provider reads, then obtain a new approval.
+3. Swift refuses to plan or execute in a checkout with malformed, running or uncertain journals or unfinished upload receipts. Compare the approved operations and IDs with live read-only provider state, including asset membership, processing and checksums. If evidence is insufficient, keep access read-only. A missing response cannot establish that an operation was skipped.
+4. After the owner has reconciled every ambiguous result, preserve the affected receipts and journals in a private archive outside the active state directory. Keep a record of the decision. Avoid editing journal states by hand. Restart, observe current state and authorize only the remaining differences.
+5. For a rollback, follow [the npm rollback procedure](Distribution.md). Version 0.2.2 cannot enforce the Swift journal scan. Complete the same reconciliation before re-enabling its write flags. Never run both versions concurrently against the checkout.
+
+Swift additionally takes an advisory directory lock across the reconciliation check and each execution. Other clients and older server versions can still change Apple state. No file contains sufficient authority to resume a write.

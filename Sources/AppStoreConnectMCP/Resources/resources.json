@@ -1,0 +1,69 @@
+[
+  {
+    "uri": "appstore-connect://schemas/app",
+    "name": "schema-app",
+    "mimeType": "application/schema+json"
+  },
+  {
+    "uri": "appstore-connect://schemas/info",
+    "name": "schema-info",
+    "mimeType": "application/schema+json"
+  },
+  {
+    "uri": "appstore-connect://schemas/version",
+    "name": "schema-version",
+    "mimeType": "application/schema+json"
+  },
+  {
+    "uri": "appstore-connect://schemas/metadata",
+    "name": "schema-metadata",
+    "mimeType": "application/schema+json"
+  },
+  {
+    "uri": "appstore-connect://schemas/review",
+    "name": "schema-review",
+    "mimeType": "application/schema+json"
+  },
+  {
+    "uri": "appstore-connect://schemas/screenshots",
+    "name": "schema-screenshots",
+    "mimeType": "application/schema+json"
+  },
+  {
+    "uri": "appstore-connect://schemas/commerce",
+    "name": "schema-commerce",
+    "mimeType": "application/schema+json"
+  },
+  {
+    "uri": "appstore-connect://schemas/provisioning",
+    "name": "schema-provisioning",
+    "mimeType": "application/schema+json"
+  },
+  {
+    "uri": "appstore-connect://schemas/testflight-groups",
+    "name": "schema-testflight-groups",
+    "mimeType": "application/schema+json"
+  },
+  {
+    "uri": "appstore-connect://schemas/testflight-localization",
+    "name": "schema-testflight-localization",
+    "mimeType": "application/schema+json"
+  },
+  {
+    "uri": "appstore-connect://schemas/testflight-review",
+    "name": "schema-testflight-review",
+    "mimeType": "application/schema+json"
+  },
+  {
+    "uri": "appstore-connect://capabilities",
+    "name": "capabilities",
+    "mimeType": "application/json",
+    "description": "Packaged implementation and safety contract."
+  },
+  {
+    "uri": "appstore-connect://operations",
+    "name": "operations",
+    "mimeType": "text/markdown",
+    "description": "Packaged implementation and safety contract."
+  }
+]

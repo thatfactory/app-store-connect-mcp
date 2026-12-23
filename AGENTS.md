@@ -22,7 +22,7 @@ Read [README](README.md), the affected tool contracts, and the validation script
 
 ## CI runner
 
-Runner labels: `self-hosted`, `macOS`. Trusted repository branch pushes publish the checks for each PR head. Review external contributions before placing the exact changes on a maintainer-controlled branch. Keep approval required for all external contributors and do not approve fork workflows on the persistent runner. The npm publish job uses a GitHub-hosted runner for OIDC trusted publishing.
+Runner labels: `self-hosted`, `macOS`. Trusted repository branch pushes publish the checks for each PR head. Review external contributions before placing the exact changes on a maintainer-controlled branch. Keep approval required for all external contributors and do not approve fork workflows on the persistent runner. The npm publish job uses a GitHub-hosted runner for OIDC trusted publishing. The two native Intel verification jobs use hosted x86_64 macOS 26 runners as documented in .github/hosted-runner-exceptions.json.
 
 ## Codex review configuration
 
@@ -32,6 +32,7 @@ Automatic Codex PR review is enabled. Use all PR authors and the opening/ready t
 ## MCP
 
 Decision: Implements
+
 Interface: AppStoreConnectMCP registers get_capabilities and the App Store tool catalog in Sources/AppStoreConnectMCP/Server.swift.
 
 ## Package

@@ -1,10 +1,15 @@
 <p align="center">
-  <a href="https://www.npmjs.com/package/@thatfactory/app-store-connect-mcp"><img alt="NPM" src="https://img.shields.io/npm/v/@thatfactory/app-store-connect-mcp?logo=npm&logoColor=white"></a>
+  <a href="https://developer.apple.com/swift/"><img alt="Swift Version" src="https://img.shields.io/badge/Swift-6.4-ea7a50.svg?logo=swift&logoColor=white"></a>
+  <a href="https://developer.apple.com/xcode/"><img alt="Xcode Version" src="https://img.shields.io/badge/Xcode-27-50ace8.svg?logo=xcode&logoColor=white"></a>
+  <a href="https://developer.apple.com/macos/"><img alt="Platforms" src="https://img.shields.io/badge/macOS-26%2B-lightgrey.svg?logo=apple&logoColor=white"></a>
+  <a href="https://developer.apple.com/xcode/swift-packages"><img alt="SPM" src="https://img.shields.io/badge/SPM-ready-b68f6a.svg?logo=gitlfs&logoColor=white"></a>
+  <a href="https://www.npmjs.com/package/@thatfactory/app-store-connect-mcp"><img alt="NPM" src="https://img.shields.io/badge/NPM-ready-CB3837.svg?logo=npm&logoColor=white"></a>
   <a href="https://developers.openai.com/codex/mcp"><img alt="Codex MCP" src="https://img.shields.io/badge/Codex-MCP-1F70C1.svg?logo=icloud&logoColor=white"></a>
   <a href="https://docs.anthropic.com/en/docs/claude-code/mcp"><img alt="Claude MCP" src="https://img.shields.io/badge/Claude-MCP-D97757.svg?logo=claude&logoColor=white"></a>
   <a href="https://en.wikipedia.org/wiki/MIT_License"><img alt="License" src="https://img.shields.io/badge/License-MIT-67ac5b.svg?logo=googledocs&logoColor=white"></a>
   <a href="https://github.com/thatfactory/app-store-connect-mcp/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/thatfactory/app-store-connect-mcp/actions/workflows/ci.yml/badge.svg"></a>
   <a href="https://github.com/thatfactory/app-store-connect-mcp/actions/workflows/nightly.yml"><img alt="Nightly" src="https://github.com/thatfactory/app-store-connect-mcp/actions/workflows/nightly.yml/badge.svg"></a>
+  <a href="https://github.com/thatfactory/app-store-connect-mcp/actions/workflows/publish.yml"><img alt="Publish" src="https://github.com/thatfactory/app-store-connect-mcp/actions/workflows/publish.yml/badge.svg"></a>
 </p>
 
 # app-store-connect-mcp
@@ -33,13 +38,17 @@ Changes are planned before they are applied. Omitted fields remain untouched, re
 
 ## Requirements
 
-- Node.js 24 or later
+- macOS 26 or later on Apple silicon or Intel
+- Node.js 24 or later for the npm launcher with optional packages enabled
 - An MCP client
 - A local app repository accessible to the server
 - App Store Connect API credentials for remote operations
-- macOS with an Apple Swift toolchain for screenshot validation and Xcode inspection
 
-Offline repository validation does not require Apple credentials.
+Offline repository validation needs no Apple credentials. The native executable includes image validation and reads Xcode projects statically. A Swift development toolchain is only needed to build from source.
+
+### Upgrading from 0.2.2
+
+Stop the server after checking pending operations. Preserve the private state directory and [reconcile uncertain outcomes](Documentation/Plan-and-Apply.md#upgrading-and-rolling-back) before starting a fresh plan. Process-bound approvals expire at restart. Test the candidate by pinning `@thatfactory/app-store-connect-mcp@0.3.0` in the host examples below once published. Keep `@thatfactory/app-store-connect-mcp@0.2.2` pinned on other platforms. See [installation and rollback](Documentation/Distribution.md).
 
 ## Environment Variables
 
@@ -145,8 +154,11 @@ More detail is available in [metadata synchronization](Documentation/Metadata-Sy
 
 ## Local Development
 
+Use Swift 6.4, SwiftPM and Node 24+. The [architecture](Documentation/Architecture.md) describes the runtime boundaries and dependencies.
+
 ```bash
-npm ci
+npm ci --offline --omit=optional --ignore-scripts
+swift build --disable-automatic-resolution
 npm run check
 ```
 
@@ -157,6 +169,6 @@ npm run build
 node dist/index.js --allowed-root /absolute/path/to/app-repository
 ```
 
-The package is available on [npm](https://www.npmjs.com/package/@thatfactory/app-store-connect-mcp). Publishing a GitHub release automatically starts npm publication through trusted publishing. See [Release](Documentation/Release.md) for maintainer instructions.
+The package is available on [npm](https://www.npmjs.com/package/@thatfactory/app-store-connect-mcp). A published GitHub release starts the trusted publishing workflow under the candidate tag. See [Release](Documentation/Release.md) for verification and promotion instructions.
 
 This is an independent project and is not affiliated with or endorsed by Apple.
