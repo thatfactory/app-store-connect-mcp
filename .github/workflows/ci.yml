@@ -2,6 +2,8 @@
 name: CI
 
 on:
+  pull_request:
+    branches: [main]
   push:
     branches: ['**']
 
@@ -11,6 +13,7 @@ concurrency:
 
 jobs:
   test:
+    if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
     name: Test (macOS)
     runs-on: [self-hosted, macOS]
     steps:
@@ -20,9 +23,9 @@ jobs:
           clean: true
 
       - name: Validate latest Codex review policy
-        uses: thatfactory/agent-guidelines/.github/actions/codex-review-policy@d14aeead02dec10485176453565e488c11a3e8d2
+        uses: thatfactory/agent-guidelines/.github/actions/codex-review-policy@777b03036970e90c699cf4eaf2fc5d3904442d18
         with:
-          profile: review-only
+          profile: full
       - name: Setup Node.js
         uses: actions/setup-node@v6
         with:
@@ -37,8 +40,8 @@ jobs:
 
   review-policy:
     name: Review policy
-    needs: [test]
-    if: ${{ always() }}
+    needs: [test, swift-format]
+    if: ${{ always() && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository) }}
     runs-on: [self-hosted, macOS]
     permissions: {}
     steps:
@@ -50,3 +53,11 @@ jobs:
             echo "::error::A CI job failed, was cancelled, or was skipped."
             exit 1
           fi
+
+  swift-format:
+    if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
+    name: Swift Format
+    runs-on: [self-hosted, macOS]
+    steps:
+      - uses: actions/checkout@v6
+      - run: AgentGuidelines/Scripts/swift_format.sh lint-strict Package.swift Sources Tests Scripts
